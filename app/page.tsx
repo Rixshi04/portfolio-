@@ -88,6 +88,17 @@ const projects: Project[] = [
     description:
       "Exploration of unemployment trends using data preparation, EDA, statistical testing, linear regression and forecasting-oriented analysis.",
   },
+  {
+    number: "07",
+    title: "FaceFare",
+    category: "DEEP LEARNING / COMPUTER VISION",
+    tech: "PYTHON · OPENCV · FACENET · TENSORFLOW · FLASK · SQLITE",
+    year: "2026",
+    href: "https://github.com/Rixshi04/-FaceFare-AI-Powered-Facial-Recognition-and-Automated-Fare-Collection-System-",
+    tone: "cyan",
+    description:
+      "A contactless public transit fare collection prototype using OpenCV SSD face detection, pre-trained FaceNet embeddings and Euclidean distance matching. Integrates passenger boarding and exit tracking, stop-based fare calculation, wallet deductions and a live Flask-SocketIO dashboard.",
+  },
 ];
 
 const skills = [
@@ -737,7 +748,8 @@ function ProjectVisual({ project }: { project: Project }) {
     );
   }
 
-  if (project.number === "02") {
+  if (project.number === "02" || project.number === "07") {
+    const isFaceFare = project.number === "07";
     return (
       <div className="projectVisual deepfakeVisual">
         <div className="scannerGrid" />
@@ -750,12 +762,12 @@ function ProjectVisual({ project }: { project: Project }) {
           <div className="scanLine" />
         </div>
         <div className="signalPanel">
-          <span>VISUAL</span><i />
-          <span>AUDIO</span><i />
-          <span>TEMPORAL</span><i />
+          <span>{isFaceFare ? "DETECT" : "VISUAL"}</span><i />
+          <span>{isFaceFare ? "MATCH" : "AUDIO"}</span><i />
+          <span>{isFaceFare ? "FARE" : "TEMPORAL"}</span><i />
         </div>
         <div className="waveform"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div>
-        <div className="pvStatus">MULTIMODAL ANALYSIS <b>RUNNING</b></div>
+        <div className="pvStatus">{isFaceFare ? "FACEFARE / RECOGNITION" : "MULTIMODAL ANALYSIS"} <b>{isFaceFare ? "PROTOTYPE" : "RUNNING"}</b></div>
       </div>
     );
   }
@@ -1127,7 +1139,7 @@ export default function Home() {
             <p className="eyebrow">SELECTED WORKS</p>
             <h2><SplitLineText>PROJECTS</SplitLineText><br /><em><SplitLineText>IN MOTION.</SplitLineText></em></h2>
           </div>
-          <p className="sectionMeta">06 PROJECTS<br />CLICK A PROJECT TO OPEN</p>
+          <p className="sectionMeta">{String(projects.length).padStart(2, "0")} PROJECTS<br />CLICK A PROJECT TO OPEN</p>
         </div>
 
         <div className="workIndex">
@@ -1205,6 +1217,7 @@ export default function Home() {
               </div>
             </div>
             <p className="selectedDescription">{selected.description}</p>
+            {selected.number === "07" && <p className="selectedDescription">{selected.tech}</p>}
             <div className="selectedLinks">
               <a href={selected.href} target="_blank" rel="noreferrer">GitHub <MoveUpRight size={13} /></a>
               {selected.live && <a href={selected.live} target="_blank" rel="noreferrer">Live site <MoveUpRight size={13} /></a>}
